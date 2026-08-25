@@ -15,6 +15,8 @@ from galil_controller import GalilController
 DEFAULT_IO_BITS = range(DIGITAL_IO_MIN_BIT, DIGITAL_IO_MAX_BIT + 1)
 
 
+
+
 def parse_state(value: str) -> bool:
     """Convert human-friendly output states into True/False.
 

@@ -238,3 +238,17 @@ class GalilController:
 
     def axis(self, name: str) -> Axis:
         return Axis(self, name)
+
+    #added durring i/o testing
+    def read_digital_input(self, bit: int) -> int:
+        return int(float(self.command(f"MG @IN[{bit}]")))
+
+    def read_digital_output(self, bit: int) -> int:
+        return int(float(self.command(f"MG @OUT[{bit}]")))
+
+    def set_digital_output(self, bit: int, state: bool) -> None:
+        self.command(f"{'SB' if state else 'CB'}{bit}")
+
+    def set_output_port(self, value: int) -> None:
+        self.command(f"OP {value}")
+
