@@ -252,3 +252,8 @@ class GalilController:
     def set_output_port(self, value: int) -> None:
         self.command(f"OP {value}")
 
+    def program_download(self, program: str) -> None:
+        try:
+            self.g.GProgramDownload(program,'')
+        except gclib.GclibError as e:
+            raise gclib.GclibError(f"FAILED: {e}")
