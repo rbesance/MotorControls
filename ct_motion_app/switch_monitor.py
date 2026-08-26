@@ -18,12 +18,12 @@ from galil_controller import GalilController
 from config import CONTROLLER_ADDRESS
 
 # Axes present on the DMC-4020 and their friendly names
-AXES = {"A": "Z", "B": "Theta"}
+AXES = {"A": "Theta", "B": "Z"}
 
 # Bit masks for the TS command response
-BIT_HOME    = 0b001  # bit 0
-BIT_REVERSE = 0b010  # bit 1
-BIT_FORWARD = 0b100  # bit 2
+BIT_HOME    = 0b0001  # bit 0
+BIT_REVERSE = 0b0100  # bit 1
+BIT_FORWARD = 0b1000  # bit 2
 
 SWITCH_BITS = {
     "Home":         BIT_HOME,

@@ -236,5 +236,8 @@ class GalilController:
     def abort(self) -> None:
         self.command("AB")
 
+    def program_download(self, program: str) -> None:
+    	self.g.GProgramDownload(program)
+
     def axis(self, name: str) -> Axis:
         return Axis(self, name)
