@@ -1,3 +1,6 @@
+#the aim of this script is to run a circular scan using a slate of customizable parameters;
+#crucially, readout has to happen every 2 degrees, capturing both position and time
+
 import sys
 import time
 import threading
@@ -25,7 +28,7 @@ class Axis:
 
 def configure_controller(controller: GalilController, axes: list) -> None:
     controller.command(f"CN 1,1")
-    # controller.command('XQ #TRIG')
+    controller.command('XQ #TRIG')
     for ax in axes:
         controller.command(f"MT{ax.name}={ax.motor_type}")
         
@@ -37,36 +40,37 @@ def run_circular_scan(controller: GalilController, range: float) -> threading.Th
     controller.command(f"PRA={range*COUNTS_PER_DEG}")
     controller.command(f"SHA")
     controller.command("BGA")  #start tabletop
+    controller.command("MCA")
         
         
 #begin MAIN
-SCAN_DEGREES = 180.0
-AXES = [Axis("A", MOTOR_TYPE_A, COUNTS_PER_DEG, ACDC_TBL, AXIS_A_SPEED, SCAN_DEGREES*COUNTS_PER_DEG), 
+RANGE = 180.0
+AXES = [Axis("A", MOTOR_TYPE_A, COUNTS_PER_DEG, ACDC_TBL, AXIS_A_SPEED, RANGE), 
         Axis("B", MOTOR_TYPE_B, COUNTS_PER_MM, ACDC_Z, AXIS_B_SPEED, 0)]
 
 program = """
 #TRIG
-AP 10000 + step
+AR (N + 10000)
 SB 4
 trig_t= TIME
 trig_ang = _TPA
 trig_z = _TPB
-frame_ct = frame_ct + 1
-N = N + step
+frame_ct = (frame_ct + 1)
+N = N + 10000
 WT 50
 CB 4
 JP #TRIG
 EN
 """
 
-steps_between_frames = 1.0 * (COUNTS_PER_DEG)  # how many steps between each frame
+steps_between_frames = 2.0 * (COUNTS_PER_DEG)  # how many steps between each frame
 
 controller = GalilController(CONTROLLER_ADDRESS) #initialize controller object
 controller.connect()
 
 
 controller.command(f"step={int(steps_between_frames)}")
-controller.command(f"N={int(steps_between_frames)}")
+controller.command(f"N=0")
 controller.command(f"frame_ct=0")
 controller.command("trig_ang=0")
 controller.command("trig_z=0")
@@ -76,3 +80,5 @@ controller.program_download(program) #load trigger program onto controller
 configure_controller(controller, AXES)
 
 run_circular_scan(controller, SCAN_DEGREES)  #start the scan
+
+controller.command(f"MG frame_ct")
