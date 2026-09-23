@@ -1,0 +1,39 @@
+{
+  "signal": [
+    { "name": "clk", "wave": "p.|...|..|.|...............", "period": 1 },
+    {},
+    ["Generator",
+      { "name": "Generator ON/OFF",   "wave": "01|...|..|.|..............." },
+      { "name": "PREP",               "wave": "1.|.0.|..|.|...............", "node": "     a b                       " },
+      { "name": "Ready",              "wave": "1.|...|.0|.|..............." },
+      { "name": "RAD",                "wave": "1.|...|..|0|..............." },
+      { "name": "Run",                "wave": "1.|...|..|0|..............." },
+      { "name": "Gen Trig",           "wave": "1.|...|..|.|01.....01......", "node": "            cd     mn      " },
+      { "name": "Main Gate",          "wave": "1.|...|..|.|0..1...0..1....", "node": "            f      o  p    " },
+      { "name": "Generator Output",   "wave": "0.|...|..|.|1....0.1....0..", "node": "            g    j q    r  " }
+    ],
+    {},
+    ["Detector",
+      { "name": "Trig In",  "wave": "1.|...|..|.|1...01.....01..", "node": "                hi     st  " },
+      { "name": "Trig Out", "wave": "1.|...|..|.|1....0.1....0.1", "node": "                 k l    u v" }
+    ]
+  ],
+  "edge": [
+    "a<->b 2000ms",
+    "c<->d .5ms",
+    "f<->e 12.6ms",
+    "g<->j 13.8ms",
+    "h<->i .02ms",
+    "k<->l 21.5ms",
+    "m<->n .5ms",
+    "o<->p 12.6ms",
+    "q<->r 13.8ms",
+    "s<->t .02ms",
+    "u<->v 21.5ms"
+  ],
+  "config": { "hscale": 1 },
+  "head": {
+    "text": "Tabletop Timing Diagram (1clk = 1ms)",
+    "tick": 0
+  }
+}

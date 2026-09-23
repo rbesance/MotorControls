@@ -44,7 +44,7 @@ def run_circular_scan(controller: GalilController, range: float) -> threading.Th
         
         
 #begin MAIN
-RANGE = 180.0
+RANGE = 360.0
 AXES = [Axis("A", MOTOR_TYPE_A, COUNTS_PER_DEG, ACDC_TBL, AXIS_A_SPEED, RANGE), 
         Axis("B", MOTOR_TYPE_B, COUNTS_PER_MM, ACDC_Z, AXIS_B_SPEED, 0)]
 
